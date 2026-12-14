@@ -1,7 +1,7 @@
 mod commands;
 mod constants;
 
-use pumpkin_plugin_api::{Context, Plugin, PluginMetadata, permissions};
+use pumpkin_plugin_api::{Context, Plugin, PluginMetadata};
 
 struct PingPlugin;
 impl Plugin for PingPlugin {
@@ -16,15 +16,12 @@ impl Plugin for PingPlugin {
             authors: env!("CARGO_PKG_AUTHORS").split(',').map(str::to_string).collect(),
             description: env!("CARGO_PKG_DESCRIPTION").into(),
             dependencies: vec![],
-            permissions: vec![
-                permissions::HTTP_OUTBOUND.into(),
-                permissions::NETWORK_DNS.into(),
-            ],
+            permissions: vec![],
         }
     }
 
-    fn on_load(&self, context: Context) -> pumpkin_plugin_api::Result<()> {
-        commands::ping_command::register_command(&context)?;
+    async fn on_load(&self, context: Context) -> pumpkin_plugin_api::Result<()> {
+        commands::ping_command::register_command(&context).await?;
 
         /*let debug = cfg!(feature = "debug-mode");
         if !debug {
@@ -46,7 +43,7 @@ impl Plugin for PingPlugin {
         Ok(())
     }
 
-    fn on_unload(&self, _context: Context) -> pumpkin_plugin_api::Result<()> {
+    async fn on_unload(&self, _context: Context) -> pumpkin_plugin_api::Result<()> {
         Ok(())
     }
 }

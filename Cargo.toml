@@ -1,6 +1,6 @@
 [package]
 name = "pumpkin-ping"
-version = "1.4.0"
+version = "1.5.0"
 edition = "2024"
 authors = ["FloGamerMC"]
 description = "Simple ping plugin for pumpkin minecraft server"
@@ -9,7 +9,7 @@ description = "Simple ping plugin for pumpkin minecraft server"
 crate-type = ["cdylib"]
 
 [dependencies]
-pumpkin-plugin-api = "0.1.0-dev+26.2-26.45"
+pumpkin-plugin-api = "0.3.0+26.4-26.70"
 #pumpkin-plugin-utils = "0.1.0-dev+26.2-26.45"
 #tracing = "0.1"
 #pumpkin-plugin-api = { path = "../Pumpkin/crates/pumpkin-plugin-api", package = "pumpkin-plugin-api" }

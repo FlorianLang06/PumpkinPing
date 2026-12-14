@@ -12,9 +12,9 @@ const PLAYER_ARGUMENT: &str = "player";
 
 struct PingCommandExecutor;
 impl CommandHandler for PingCommandExecutor {
-    fn handle(&self, sender: CommandSender, server: Server, args: ConsumedArgs) -> pumpkin_plugin_api::Result<i32, CommandError> {
+    async fn handle(&self, sender: CommandSender, _server: Server, args: ConsumedArgs) -> pumpkin_plugin_api::Result<i32, CommandError> {
         if let Arg::Players(players) = args.get_value(PLAYER_ARGUMENT) {
-            if !sender.has_permission(&server, PERMISSION_PING_OTHER) {
+            if !sender.has_permission(PERMISSION_PING_OTHER.to_string()).await {
                 return Err(CommandError::PermissionDenied)
             }
 
@@ -50,7 +50,7 @@ impl CommandHandler for PingCommandExecutor {
                 let mut msg = prefix().add_child(TextComponent::text("You are not a player!")
                     .color_named(NamedColor::Red));
 
-                if sender.has_permission(&server, PERMISSION_PING_OTHER) {
+                if sender.has_permission(PERMISSION_PING_OTHER.to_string()).await {
                     let help_message = prefix().add_child(TextComponent::text(" You can use /ping <Playername> to see the ping of a player.")
                         .color_named(NamedColor::Red));
 
@@ -80,7 +80,7 @@ fn get_color(ping: u32) -> NamedColor {
     }
 }
 
-pub fn register_command(context: &Context) -> pumpkin_plugin_api::Result<()> {
+pub async fn register_command(context: &Context) -> pumpkin_plugin_api::Result<()> {
     context.register_permission(&Permission {
         node: PERMISSION_PING_OTHER.to_string(),
         description: "Allows to show ping of other players".to_string(),
@@ -95,7 +95,9 @@ pub fn register_command(context: &Context) -> pumpkin_plugin_api::Result<()> {
         children: Vec::new(),
     })?;
 
-    context.register_command(init_command_tree(), PERMISSION_PING);
+    context
+        .register_command(init_command_tree(), PERMISSION_PING.to_string())
+        .await;
 
     Ok(())
 }
